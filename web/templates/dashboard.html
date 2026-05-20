@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>
+        CSL Scanner Dashboard
+    </title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        body {
+            background: #0f1117;
+            color: white;
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        h1 {
+            color: #00ff88;
+        }
+
+        h2 {
+            color: #4da6ff;
+        }
+
+        .card {
+
+            background: #1c1f26;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            margin-bottom: 25px;
+        }
+
+        .critical {
+            color: red;
+        }
+
+        .high {
+            color: orange;
+        }
+
+        .medium {
+            color: yellow;
+        }
+
+        .low {
+            color: lightgreen;
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        td, th {
+
+            padding: 10px;
+
+            border-bottom: 1px solid #333;
+        }
+
+        input {
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            border: none;
+
+            width: 300px;
+        }
+
+        button {
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            border: none;
+
+            background: #00ff88;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>
+        CSL Security Scanner
+    </h1>
+
+    <form
+        method="get"
+        action="/scan/"
+        onsubmit="event.preventDefault(); window.location='/scan/' + document.getElementById('target').value;"
+    >
+
+        <input
+            id="target"
+            placeholder="192.168.1.1"
+        >
+
+        <button type="submit">
+            Scanner
+        </button>
+
+    </form>
+
+    {% if results %}
+
+    <div class="card">
+
+        <h2>
+            Target
+        </h2>
+
+        <p>
+            {{ results.target }}
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+            OS Detection
+        </h2>
+
+        <p>
+            {{ results.os_detection.final_guess }}
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+            Open Ports
+        </h2>
+
+        <table>
+
+            <tr>
+
+                <th>Port</th>
+                <th>Service</th>
+                <th>Banner</th>
+
+            </tr>
+
+            {% for port in results.ports %}
+
+            <tr>
+
+                <td>{{ port.port }}</td>
+                <td>{{ port.service }}</td>
+                <td>{{ port.banner }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+            Vulnerabilities
+        </h2>
+
+        <table>
+
+            <tr>
+
+                <th>CVE</th>
+                <th>Severity</th>
+                <th>CVSS</th>
+                <th>Description</th>
+
+            </tr>
+
+            {% for vuln in results.vulnerabilities %}
+
+            <tr>
+
+                <td>{{ vuln.cve }}</td>
+
+                <td class="{{ vuln.severity.lower() }}">
+                    {{ vuln.severity }}
+                </td>
+
+                <td>
+                    {{ vuln.final_score }}
+                </td>
+
+                <td>
+                    {{ vuln.description }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+            TLS Analysis
+        </h2>
+
+        <pre>
+{{ results.tls_analysis }}
+        </pre>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+            HTTP Analysis
+        </h2>
+
+        <pre>
+{{ results.http_analysis }}
+        </pre>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+            Generated Reports
+        </h2>
+
+        <pre>
+{{ results.reports }}
+        </pre>
+
+    </div>
+
+    {% endif %}
+
+</body>
+
+</html>

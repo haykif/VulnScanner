@@ -1,0 +1,8 @@
+requests
+colorama
+paramiko
+pysnmp
+fastapi
+pydantic
+uvicorn
+jinja2

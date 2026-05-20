@@ -1,0 +1,36 @@
+{
+    "target": "scanme.nmap.org",
+    "scan_date": "2026-05-20 15:57:03.576127",
+    "open_ports": [
+        {
+            "port": 22,
+            "service": "SSH",
+            "banner": "SSH-2.0-OpenSSH_6.6.1p1 Ubuntu-2ubuntu2.13"
+        },
+        {
+            "port": 80,
+            "service": "HTTP",
+            "banner": ""
+        }
+    ],
+    "http_analysis": {
+        "url": "http://scanme.nmap.org",
+        "server": "Apache/2.4.7 (Ubuntu)",
+        "security_headers": {
+            "Content-Security-Policy": null,
+            "Strict-Transport-Security": null,
+            "X-Frame-Options": null,
+            "X-Content-Type-Options": null,
+            "Referrer-Policy": null
+        },
+        "missing_headers": [
+            "Content-Security-Policy",
+            "Strict-Transport-Security",
+            "X-Frame-Options",
+            "X-Content-Type-Options",
+            "Referrer-Policy"
+        ],
+        "status_code": 200
+    },
+    "tls_analysis": {}
+}
